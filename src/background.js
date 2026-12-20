@@ -14,7 +14,7 @@ chrome.runtime.onMessage.addListener(function(message, sender, sendResponse) {
 // هذي الدالة تتواصل مع OpenAI، كل الميزات تستخدمها
 // لو ما في مفتاح ترمي خطأ، لو الـ API ما رد صح ترمي خطأ
 async function callOpenAI(prompt, maxTokens) {
-  var data = await chrome.storage.sync.get(['apiKey']);
+  var data = await chrome.storage.local.get(['apiKey']);
   var apiKey = data.apiKey;
 
   if (!apiKey) {
@@ -47,7 +47,7 @@ async function callOpenAI(prompt, maxTokens) {
 // تتحقق من القيم بـ whitelist عشان لو جاء شي غريب ما يكسر الكود
 async function handleAnalyze(content, sendResponse) {
   try {
-    var data = await chrome.storage.sync.get(['apiKey']);
+    var data = await chrome.storage.local.get(['apiKey']);
     if (!data.apiKey) {
       // لو ما في مفتاح نرجع قيمة افتراضية بدل ما نعطل كل شي
       sendResponse({ success: true, data: { category: 'other', priority: 'medium' } });
