@@ -1,0 +1,305 @@
+/*
+  ملف: content.css
+  الوظيفة: تنسيق العناصر المحقونة داخل Gmail
+  الإصدار 1.0
+*/
+
+
+/* =====================================================
+   علامة التصنيف (قائمة الإيميلات)
+   ===================================================== */
+
+.ai-badge {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  margin-left: 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+  cursor: default;
+  vertical-align: middle;
+  transition: opacity 0.2s;
+}
+
+.ai-badge:hover {
+  opacity: 0.85;
+}
+
+.ai-loading {
+  margin-left: 8px;
+  font-size: 12px;
+  animation: ai-pulse 1s infinite;
+  vertical-align: middle;
+}
+
+@keyframes ai-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+
+/* =====================================================
+   شريط الأدوات (الإيميل المفتوح)
+   ===================================================== */
+
+.ai-action-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0 16px 12px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #e0e0e0;
+  background: #fafafa;
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+
+/* رأس اللوحة */
+.ai-bar-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+
+/* صف الأزرار */
+.ai-bar-buttons {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background: white;
+  border-bottom: 1px solid #f0f0f0;
+  flex-wrap: wrap;
+}
+
+.ai-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1.5px solid #d0d0d0;
+  background: white;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #444;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.ai-action-btn:hover {
+  background: #f5f5ff;
+  border-color: #667eea;
+  color: #667eea;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(102,126,234,0.2);
+}
+
+.ai-action-btn:active {
+  transform: translateY(0);
+}
+
+.ai-btn-summarize:hover { border-color: #3498db; color: #3498db; background: #eaf4fd; }
+.ai-btn-replies:hover   { border-color: #27ae60; color: #27ae60; background: #eafaf1; }
+.ai-btn-spam:hover      { border-color: #e74c3c; color: #e74c3c; background: #fdf2f1; }
+
+
+/* =====================================================
+   منطقة النتائج
+   ===================================================== */
+
+.ai-result-area {
+  display: none;
+  padding: 12px 14px;
+  background: white;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-result-area.visible {
+  display: flex;
+}
+
+
+/* بطاقة النتيجة */
+.ai-result-card {
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  border: 1.5px solid #e8e8e8;
+  background: #fefefe;
+}
+
+.ai-card-title {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+
+/* بطاقة التلخيص */
+.ai-card-summary {
+  border-color: #acd4f5;
+  background: #f0f8ff;
+}
+
+.ai-card-summary .ai-card-title { color: #1a6fa8; }
+
+.ai-summary-text {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ai-points-title {
+  font-weight: 600;
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 6px;
+  margin-top: 6px;
+}
+
+.ai-points {
+  margin: 0;
+  padding-right: 18px;
+  padding-left: 18px;
+  color: #444;
+}
+
+.ai-points li {
+  margin-bottom: 4px;
+  font-size: 12.5px;
+}
+
+
+/* بطاقة الردود */
+.ai-card-replies {
+  border-color: #a8ddc0;
+  background: #f0fff5;
+}
+
+.ai-card-replies .ai-card-title { color: #1a8a50; }
+
+.ai-replies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-reply-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: white;
+  border: 1px solid #d0ead8;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.ai-reply-text {
+  font-size: 13px;
+  color: #2c3e50;
+  flex: 1;
+}
+
+.ai-use-reply-btn {
+  padding: 4px 12px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.ai-use-reply-btn:hover {
+  background: #1e8449;
+}
+
+
+/* بطاقة السبام */
+.ai-card-spam-no {
+  border-color: #a8ddc0;
+  background: #f0fff5;
+}
+
+.ai-card-spam-no .ai-card-title  { color: #1a8a50; }
+.ai-card-spam-no .ai-spam-verdict { color: #27ae60; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+
+.ai-card-spam-yes {
+  border-color: #f5a8a8;
+  background: #fff5f5;
+}
+
+.ai-card-spam-yes .ai-card-title  { color: #c0392b; }
+.ai-card-spam-yes .ai-spam-verdict { color: #e74c3c; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+
+.ai-spam-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.ai-spam-meta strong { color: #333; }
+
+.ai-spam-reason {
+  font-size: 12.5px;
+  color: #555;
+  background: rgba(0,0,0,0.04);
+  border-radius: 6px;
+  padding: 8px 10px;
+  line-height: 1.6;
+}
+
+
+/* رسائل التحميل والخطأ */
+.ai-panel-loading {
+  padding: 10px 4px;
+  color: #888;
+  font-size: 13px;
+  animation: ai-pulse 1.2s infinite;
+}
+
+.ai-panel-error {
+  padding: 8px 4px;
+  color: #c0392b;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+
+/* زر الإغلاق */
+.ai-close-btn {
+  align-self: flex-end;
+  padding: 5px 14px;
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 11px;
+  color: #666;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ai-close-btn:hover {
+  background: #e0e0e0;
+  color: #333;
+}

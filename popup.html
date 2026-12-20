@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AI Email Assistant</title>
+  <link rel="stylesheet" href="styles/popup.css">
+</head>
+<body>
+
+  <div class="popup">
+
+    <!-- الهيدر -->
+    <div class="header">
+      <div class="header-left">
+        <div class="logo">🤖</div>
+        <div>
+          <h1 id="title">مساعد البريد الذكي</h1>
+          <p class="version-tag">v1.1 · Gmail &amp; Outlook</p>
+        </div>
+      </div>
+      <div class="lang-switch">
+        <button id="btnArabic"  class="lang-btn active">ع</button>
+        <button id="btnEnglish" class="lang-btn">EN</button>
+      </div>
+    </div>
+
+    <!-- إعدادات API -->
+    <div class="section">
+      <h2 id="apiTitle">⚙️ إعدادات API</h2>
+      <label id="apiLabel">مفتاح OpenAI:</label>
+      <div class="key-row">
+        <input type="password" id="apiKey" placeholder="sk-...">
+        <button id="toggleKey" class="icon-btn" title="إظهار/إخفاء">👁</button>
+      </div>
+      <button id="saveBtn" class="save-btn">💾 حفظ المفتاح</button>
+      <p id="status"></p>
+    </div>
+
+    <!-- الميزات -->
+    <div class="section">
+      <h2 id="featTitle">✨ الميزات</h2>
+
+      <div class="feature-list">
+
+        <div class="feature-item">
+          <div class="feature-info">
+            <span class="feature-icon">🏷️</span>
+            <div>
+              <div class="feature-name" id="f1name">تصنيف الإيميلات</div>
+              <div class="feature-desc" id="f1desc">علامات ملونة تلقائية</div>
+            </div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="feat-classify" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-info">
+            <span class="feature-icon">📝</span>
+            <div>
+              <div class="feature-name" id="f2name">تلخيص الإيميل</div>
+              <div class="feature-desc" id="f2desc">ملخص سريع بضغطة زر</div>
+            </div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="feat-summarize" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-info">
+            <span class="feature-icon">💬</span>
+            <div>
+              <div class="feature-name" id="f3name">ردود مقترحة</div>
+              <div class="feature-desc" id="f3desc">3 ردود جاهزة وسريعة</div>
+            </div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="feat-replies" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-info">
+            <span class="feature-icon">🚫</span>
+            <div>
+              <div class="feature-name" id="f4name">فحص السبام</div>
+              <div class="feature-desc" id="f4desc">كشف التصيد والرسائل المشبوهة</div>
+            </div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="feat-spam" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- التصنيفات -->
+    <div class="section categories">
+      <h2 id="catTitle">📋 التصنيفات</h2>
+      <div class="cat-grid">
+        <div class="cat-item" style="--color: #f39c12">💰 <span id="c1">مالي</span></div>
+        <div class="cat-item" style="--color: #e74c3c">🔐 <span id="c2">أمان</span></div>
+        <div class="cat-item" style="--color: #9b59b6">🏷️ <span id="c3">عروض</span></div>
+        <div class="cat-item" style="--color: #3498db">💬 <span id="c4">تواصل</span></div>
+        <div class="cat-item" style="--color: #2c3e50">💼 <span id="c5">عمل</span></div>
+        <div class="cat-item" style="--color: #27ae60">👤 <span id="c6">شخصي</span></div>
+        <div class="cat-item" style="--color: #8e44ad">🎮 <span id="c7">ألعاب</span></div>
+        <div class="cat-item" style="--color: #7f8c8d">📢 <span id="c8">تحديثات</span></div>
+        <div class="cat-item" style="--color: #95a5a6">📧 <span id="c9">أخرى</span></div>
+      </div>
+    </div>
+
+    <!-- الفوتر -->
+    <div class="footer">
+      <p>Mahmoud Shubayr &copy; 2025</p>
+      <p class="footer-sub">TM471 Final Year Project — Arab Open University</p>
+    </div>
+
+  </div>
+
+  <script src="src/popup.js"></script>
+</body>
+</html>
