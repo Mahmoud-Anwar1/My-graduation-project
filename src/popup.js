@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // نجيب الإعدادات المحفوظة ونحطها في الواجهة
 function loadSettings() {
-  chrome.storage.sync.get(['apiKey', 'language', 'features'], function(data) {
+  chrome.storage.sync.local.get(['apiKey', 'language', 'features'], function(data) {
 
     if (data.apiKey) {
       document.getElementById('apiKey').value = data.apiKey;
@@ -102,7 +102,7 @@ function saveApiKey() {
     return;
   }
 
-  chrome.storage.sync.set({ apiKey: key }, function() {
+  chrome.storage.sync.local.set({ apiKey: key }, function() {
     showStatus(texts[currentLang].saved, '#27ae60');
   });
 }
